@@ -8,9 +8,15 @@ authors = [
 ]
 requires-python = ">=3.12"
 dependencies = [
+    "fastapi>=0.165.0",
     "fonttools>=4.69.1",
+    "langchain>=1.5.2",
+    "langchain-openai>=1.8.5",
+    "pinecone>=10.3.0",
     "pypdf>=7.1.1",
     "python-dotenv>=1.2.4",
+    "python-multipart>=0.0.34",
+    "uvicorn>=0.54.0",
 ]
 
 [project.scripts]

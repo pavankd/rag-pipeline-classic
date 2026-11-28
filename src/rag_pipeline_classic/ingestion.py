@@ -19,7 +19,7 @@ def extract_pages_from_pdf(file_path:str) -> List[Dict]:
 
     return pages
 
-def extract_pages_from_txt(file_path:str) -> List(Dict):
+def extract_pages_from_txt(file_path:str) -> List[Dict]:
     with open(file_path,"r",encoding="utf-8") as f:
         return [{"page":1,"text":f.read()}]
 
@@ -83,7 +83,7 @@ def ingest_document(file_path:str) -> List[Dict]:
         page_str=",".join(str(p) for p in chunk["pages"])
         records.append(
             {
-                "id": f"{file_name}:: chunk-{idx+1}",
+                "id": f"{file_name}::chunk-{idx+1}",
                 "chunk_text": chunk["chunk_text"],
                 "source":file_name,
                 "pages": page_str
@@ -94,5 +94,6 @@ def ingest_document(file_path:str) -> List[Dict]:
     return records
 
 
-result=ingest_document("/home/pavandasari/Projects/rag-eg/rag-pipeline-classic/docs/Apple_Q24.pdf")
-print(result)
+if __name__ == "__main__":
+    result=ingest_document("docs/Apple_Q24.pdf")
+    print(result[0])
