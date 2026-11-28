@@ -7,6 +7,11 @@ Step6: ReRank the results
 Step7: Generate Answer
 Step8: Create API Endpoints and Test them 
 
+# terminal 1, project root
+uv run uvicorn rag_pipeline_classic.api:app --reload
+# terminal 2
+cd frontend && npm run dev        # http://localhost:5173
+
 
 1. project folder
     docs->
